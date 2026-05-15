@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio | Simple & Elegant</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts: Poppins + Playfair Display -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #faf9f8;
+            color: #2c2c2c;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* container halus */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        /* ========== NAVIGASI SIMPEL ========== */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            padding: 1rem 0;
+            border-bottom: 1px solid #e8e6e3;
+            margin-bottom: 3rem;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #3a7b5c, #2c5a44);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #4a4a4a;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #3a7b5c;
+        }
+
+        /* ========== HERO SECTION ========== */
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero-content .greeting {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #a18c6b;
+            margin-bottom: 0.8rem;
+        }
+
+        .hero-content h1 {
+            font-size: 3.2rem;
+            font-weight: 600;
+            line-height: 1.2;
+            color: #1f2e2a;
+            margin-bottom: 1rem;
+        }
+
+        .hero-content h1 span {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-weight: 500;
+            color: #3a7b5c;
+        }
+
+        .hero-desc {
+            font-size: 1rem;
+            color: #5c5c5c;
+            max-width: 450px;
+            margin: 1rem 0 1.8rem;
+        }
+
+        .quote {
+            font-style: italic;
+            border-left: 3px solid #cbbf91;
+            padding-left: 1.2rem;
+            color: #6d6d6d;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #3a7b5c;
+            color: white;
+            padding: 0.7rem 1.8rem;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.25s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #2c5a44;
+            transform: translateY(-2px);
+        }
+
+        .hero-avatar {
+            flex: 0.7;
+            text-align: center;
+        }
+
+        .avatar-circle {
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(145deg, #e8e1d5, #ddd2c2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            box-shadow: 0 20px 30px -15px rgba(0,0,0,0.05);
+        }
+
+        .avatar-circle i {
+            font-size: 5.5rem;
+            color: #5c8b74;
+        }
+
+        /* ========== TENTANG SAYA (profile + sistem informasi) ========== */
+        .about-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .card {
+            flex: 1;
+            background: white;
+            padding: 1.8rem;
+            border-radius: 24px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.02);
+            border: 1px solid #efebe6;
+            transition: all 0.2s;
+        }
+
+        .card i {
+            font-size: 2rem;
+            color: #3a7b5c;
+            margin-bottom: 1rem;
+        }
+
+        .card h3 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            color: #2d3e38;
+        }
+
+        .card p {
+            color: #5e5e5e;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .skill-list span {
+            background: #f2efe9;
+            padding: 0.2rem 0.9rem;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: #3a7b5c;
+        }
+
+        /* ========== GALERI SEDERHANA ========== */
+        .gallery {
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 500;
+            margin-bottom: 2rem;
+            letter-spacing: -0.3px;
+            color: #2d3e38;
+        }
+
+        .gallery-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            background: white;
+            flex: 1 1 180px;
+            padding: 1.5rem 0.8rem;
+            text-align: center;
+            border-radius: 20px;
+            border: 1px solid #efebe6;
+            transition: 0.2s;
+        }
+
+        .gallery-item i {
+            font-size: 2.2rem;
+            color: #3a7b5c;
+            margin-bottom: 0.8rem;
+        }
+
+        .gallery-item h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        .gallery-item p {
+            font-size: 0.7rem;
+            color: #8f8f8f;
+        }
+
+        /* ========== KONTAK ========== */
+        .contact-section {
+            background: #fefcf9;
+            padding: 2rem;
+            border-radius: 28px;
+            border: 1px solid #efebe6;
+            margin-bottom: 2rem;
+        }
+
+        .contact-flex {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .contact-info p {
+            margin: 0.5rem 0;
+            font-size: 0.9rem;
+        }
+
+        .contact-info i {
+            width: 30px;
+            color: #3a7b5c;
+        }
+
+        .social i {
+            font-size: 1.8rem;
+            margin-left: 1rem;
+            color: #8f8f8f;
+            transition: 0.2s;
+        }
+
+        .social i:hover {
+            color: #3a7b5c;
+            transform: translateY(-2px);
+        }
+
+        /* footer */
+        .footer {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e8e4df;
+            font-size: 0.75rem;
+            color: #9b9b9b;
+        }
+
+        @media (max-width: 750px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            .quote {
+                text-align: left;
+            }
+            .nav-links {
+                gap: 1.2rem;
+                margin-top: 0.5rem;
+            }
+            .avatar-circle {
+                width: 160px;
+                height: 160px;
+            }
+            .avatar-circle i {
+                font-size: 4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Navigasi minimal -->
+    <nav>
+        <div class="logo">✦ Alziary</div>
+        <div class="nav-links">
+            <a href="#">Home</a>
+            <a href="#">Profile</a>
+            <a href="#">Gallery</a>
+            <a href="#">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero + kutipan Marcus Aurelius -->
+    <div class="hero">
+        <div class="hero-content">
+            <div class="greeting">Hello, welcome</div>
+            <h1>Saya <span>Alziary</span><br>Sistem Informasi</h1>
+            <p class="hero-desc">Mahasiswa yang antusias dalam pengembangan web & desain pengalaman digital.</p>
+            <div class="quote">
+                <i class="fas fa-feather-alt"></i> "Jangan takut gagal. Kegagalan bukanlah akhir, melainkan proses belajar untuk menjadi lebih hebat." — Marcus Aurelius
+            </div>
+            <a href="#" class="btn">Hubungi Saya <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="hero-avatar">
+            <div class="avatar-circle">
+                <img src="foto pribadi.jpeg" alt="avatar-circle" class="avatar-circle" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile + Sistem Informasi (simpen dan elegant) -->
+    <div class="about-grid">
+        <div class="card">
+            <i class="fas fa-user"></i>
+            <h3>Profile</h3>
+            <p><strong>Alziary Mahendra</strong><br>Jakarta, ID<br>Front-end Learner & Desain Antarmuka</p>
+            <div class="skill-list">
+                <span>HTML</span>
+                <span>CSS</span>
+                <span>JavaScript</span>
+                <span>Figma</span>
+            </div>
+        </div>
+        <div class="card">
+            <i class="fas fa-globe"></i>
+            <h3>Pemrograman Web & SI</h3>
+            <p>Membangun halaman web yang responsif dan fungsional. Memahami alur sistem informasi serta integrasi database dasar.</p>
+            <div class="skill-list">
+                <span>React Basic</span>
+                <span>UI/UX</span>
+                <span>MySQL</span>
+                <span>Git</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gallery sederhana -->
+    <div class="gallery">
+        <h2 class="section-title">✨ Gallery mini project</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <i class="fas fa-window-maximize"></i>
+                <h4>Landing Page</h4>
+                <p>HTML/CSS modern</p>
+            </div>
+            <div class="gallery-item">
+                <i class="fas fa-database"></i>
+                <h4>Mockup SI</h4>
+                <p>Perpustakaan</p>
+            </div>
+            <div class="gallery-item">
+                <i class="fas fa-mobile-alt"></i>
+                <h4>Responsive</h4>
+                <p>Mobile first</p>
+            </div>
+            <div class="gallery-item">
+                <i class="fas fa-quote-left"></i>
+                <h4>Quote Stoic</h4>
+                <p>Marcus Aurelius</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact -->
+    <div class="contact-section">
+        <div class="contact-flex">
+            <div class="contact-info">
+                <p><i class="fas fa-envelope"></i> alziarymahendra@gmail.com</p>
+                <p><i class="fas fa-phone-alt"></i> +62 821 1835 0217</p>
+                <p><i class="fab fa-github"></i>https://github.com/alziarymahendra9-code</p>
+            </div>
+            <div class="social">
+                <i class="fab fa-instagram"></i>
+                <i class="fab fa-twitter"></i>
+                <i class="fab fa-linkedin-in"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- footer dengan ucapan terima kasih & disclaimer -->
+    <div class="footer">
+        <p>© 2026 ALZIARY MAHENDRA. All rights reserved.</p>
+        <p style="margin-top: 6px;">Pemograman Web Dengan HTML · Sistem Informasi <br> bukan situus judis ya ✨</p>
+    </div>
+</div>
+
+<!-- sedikit smooth scroll untuk navigasi -->
+<script>
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            const text = this.innerText.toLowerCase();
+            if(text === 'home') window.scrollTo({top: 0, behavior: 'smooth'});
+            if(text === 'profile') document.querySelector('.about-grid').scrollIntoView({behavior: 'smooth'});
+            if(text === 'gallery') document.querySelector('.gallery').scrollIntoView({behavior: 'smooth'});
+            if(text === 'contact') document.querySelector('.contact-section').scrollIntoView({behavior: 'smooth'});
+        });
+    });
+</script>
+
+</body>
+</html>
